@@ -4,7 +4,7 @@
 	home = {
 		username = "denver";
 		homeDirectory = "/home/denver";
-		stateVersion = "25.11";
+		stateVersion = "26.05";
 	};
 
 	imports = [
