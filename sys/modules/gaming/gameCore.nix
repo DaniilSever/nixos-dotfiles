@@ -3,7 +3,7 @@
 let
   aagl-gtk-on-nix = import (builtins.fetchTarball {
     url = "https://github.com/ezKEa/aagl-gtk-on-nix/archive/main.tar.gz";
-    sha256 = "sha256:1sph4kym2hzh27pdnff22za2vhqrbd64dmsy7q0hg6ra22b5a8w7"; # Временный хэш
+    sha256 = "sha256:0v4bf1vqq5sbsd4dkyds1gyignwgb5xbcbwahyw066s8g5hdfp2l"; # Временный хэш
   });
 in
 {
@@ -45,7 +45,7 @@ in
     })
 
     bottles
-    wineWowPackages.staging
+    wineWow64Packages.staging
     cabextract
     p7zip
     dxvk            # DirectX 9/10/11 на Vulkan
@@ -112,11 +112,11 @@ in
       # Общие системные библиотеки, которые часто просит софт
       stdenv.cc.cc
       zlib
-      xorg.libX11
-      xorg.libXext
-      xorg.libXrender
-      xorg.libXrandr
-      xorg.libXi
+      libX11
+      libXext
+      libXrender
+      libXrandr
+      libXi
       freetype
       fontconfig
       nss

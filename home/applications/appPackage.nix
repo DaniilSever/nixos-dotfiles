@@ -11,10 +11,8 @@
 		telegram-desktop
 		vesktop
 		discord
-		keepassxc
 		spotify
 		qbittorrent
-		bitwarden-desktop
 	];
 
 	imports = [

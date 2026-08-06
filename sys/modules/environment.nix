@@ -1,15 +1,16 @@
 { config, pkgs, ... }:
 
 {
-  environment = {
+	environment = {
 		systemPackages = with pkgs; [
 			# ------- sys_pkgs -------
 			home-manager
-			neofetch
+			fastfetch
 			direnv
 			libsForQt5.qt5.qtgraphicaleffects
 			qt6.qtwayland
 			nix-ld
+			picom
 
 			# ------- vpn_pkgs -------
 			xray
@@ -32,16 +33,21 @@
 			unrar
 			docker
 			btop
-			qview
 			micro
 			wget
-			firefox
-			google-chrome
 			wezterm
 			appimage-run
 			bcompare
 			scrcpy
+			flameshot
+
+			# ------- general_apps -------
+			firefox
+			chromium
+			thunar
+			qview
 			onlyoffice-desktopeditors
+			bitwarden-desktop
 
 			(writeShellScriptBin "honkers" ''
 				export NIX_LD_LIBRARY_PATH=/run/current-system/sw/share/nix-ld/lib
@@ -56,10 +62,8 @@
 			MOZ_ENABLE_WAYLAND = "1";
 			NIXOS_OZONE_WL = "1";
 			QT_STYLE_OVERRIDE = "Fusion";
-			QT_QPA_PLATFORM = "wayland";
-			SDL_VIDEODRIVER = "wayland";
+			QT_QPA_PLATFORM = "xcb";
 			XKB_DEFAULT_LAYOUT = "us, ru";
-			PROTON_ENABLE_WAYLAND = "1";
 			XKB_DEFAULT_OPTIONS = "grp:win_space_toggle";
 			XDG_DATA_DIRS = [
 				"${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"

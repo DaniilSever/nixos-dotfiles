@@ -7,7 +7,8 @@
 
     xserver = {
       enable = true;
-      xkb.layout = "us";
+      xkb.layout = "us,ru";
+      xkbOptions = "grp:win_space_toggle";
     };
 
     displayManager = {

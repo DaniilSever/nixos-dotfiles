@@ -3,7 +3,7 @@
 {
   
   boot = {
-    kernelPackages = pkgs.linuxPackages_lqx;
+    kernelPackages = pkgs.linuxPackages_zen;
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
       "amdgpu.ppfeaturemask=0xffffffff"
