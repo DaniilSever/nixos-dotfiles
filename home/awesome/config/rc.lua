@@ -83,7 +83,7 @@ wibar.setup()
 wibar.connect_signals()
 
 -- [ Startup ]
--- startup.autostart()
+startup.autostart()
 
 
 -- Не изменено:

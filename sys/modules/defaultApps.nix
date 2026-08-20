@@ -1,22 +1,22 @@
 {
     # Установка дефолтных приложений для системы (xdg-mime)
   xdg.mime.defaultApplications = {
-    # --- Firefox (Ссылки и PDF) ---
-    "text/html" = "firefox.desktop";
-    "x-scheme-handler/http" = "firefox.desktop";
-    "x-scheme-handler/https" = "firefox.desktop";
-    "x-scheme-handler/ftp" = "firefox.desktop";
-    "x-scheme-handler/chrome" = "firefox.desktop";
-    "application/x-extension-htm" = "firefox.desktop";
-    "application/x-extension-html" = "firefox.desktop";
-    "application/x-extension-shtml" = "firefox.desktop";
-    "application/xhtml+xml" = "firefox.desktop";
-    "text/xml" = "firefox.desktop";
-    "application/rss+xml" = "firefox.desktop";
-    "application/atom+xml" = "firefox.desktop";
+    # --- ZenBrowser (Ссылки и PDF) ---
+    "text/html" = "app.zen_browser.zen.desktop";
+    "x-scheme-handler/http" = "app.zen_browser.zen.desktop";
+    "x-scheme-handler/https" = "app.zen_browser.zen.desktop";
+    "x-scheme-handler/ftp" = "app.zen_browser.zen.desktop";
+    "x-scheme-handler/chrome" = "app.zen_browser.zen.desktop";
+    "application/x-extension-htm" = "app.zen_browser.zen.desktop";
+    "application/x-extension-html" = "app.zen_browser.zen.desktop";
+    "application/x-extension-shtml" = "app.zen_browser.zen.desktop";
+    "application/xhtml+xml" = "app.zen_browser.zen.desktop";
+    "text/xml" = "app.zen_browser.zen.desktop";
+    "application/rss+xml" = "app.zen_browser.zen.desktop";
+    "application/atom+xml" = "app.zen_browser.zen.desktop";
     
     # PDF (открывать прямо в браузере)
-    "application/pdf" = "firefox.desktop";
+    "application/pdf" = "app.zen_browser.zen.desktop";
 
     # --- VLC (Видео) ---
     "video/mp4" = "vlc.desktop";

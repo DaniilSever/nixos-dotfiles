@@ -3,6 +3,7 @@
 
 	inputs = {
 		nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+		nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 		disko.url = "github:nix-community/disko";
 		disko.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -12,7 +13,7 @@
 		};
 	};
 
-	outputs = { nixpkgs, home-manager, disko, ... }@inputs:
+	outputs = { nixpkgs, nix-cachyos-kernel, home-manager, disko, ... }@inputs:
 
 	let
 		system = "x86_64-linux";
@@ -23,8 +24,8 @@
 	{
 		nixosConfigurations.${hostName} = nixpkgs.lib.nixosSystem {
 				inherit system;
-
 				modules = [ 
+					({pkgs, ...}: {nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];})
 					disko.nixosModules.disko
 					./disko.nix
 					./sys/defaultCore.nix

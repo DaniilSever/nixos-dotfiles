@@ -11,7 +11,7 @@ local awesome = awesome
 local M = {}
 
 -- ── Wallpaper ────────────────────────────────────────────────────────────────
-local WALLPAPER = os.getenv("HOME") .. "/Pictures/wallpaper.jpg"
+local WALLPAPER = os.getenv("HOME") .. "/Pictures/wallpaper.png"
 
 local function set_wallpaper(s)
     if gears.filesystem.file_readable(WALLPAPER) then
@@ -84,13 +84,13 @@ function M.setup()
         set_wallpaper(s)
 
         if s.index == 2 then
-            local tags = awful.tag({ "1:claude-nix", "2", "3:game" }, s, awful.layout.suit.tile)
+            local tags = awful.tag({ "1:vscode", "2:main", "3:game" }, s, awful.layout.suit.tile)
             tags[1].selected = false
             tags[2].selected = true
         elseif s.index == 1 then
-            local tags = awful.tag({ "1:spotify-telegram", "2:vesktop", "3:kanban", "4:firefox", "5:note" }, s, awful.layout.suit.tile)
+            local tags = awful.tag({ "1:social", "2:browser", "3:bitwarden" }, s, awful.layout.suit.tile)
             tags[1].selected = false
-            tags[3].selected = true
+            tags[2].selected = true
         end
 
         s.mypromptbox = awful.widget.prompt()

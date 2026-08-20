@@ -73,18 +73,10 @@ end
 
 function M.get_window_rules_on_2_screen()
     return {
-        { rule = { instance = "claude.ai" },
-            properties = {
-                tag = "1:claude-nix",
-                screen = 2,
-                floating = false,
-                width = 542,
-            }
-        }
-        , {
+        {
             rule = { class = "Code" },
             properties = {
-                tag = "1:claude-nix",
+                tag = "1:vscode",
                 screen = 2,
                 floating = false,
             }
@@ -106,35 +98,8 @@ end
 
 function M.get_window_rules_on_1_screen()
     return {
-        { rule = { class = "Spotify" },
-            properties = {
-                tag = "1:spotify-telegram",
-                screen = 1,
-                floating = true,
-                width = 858,
-                height = 835,
-                x = 38,
-                y = 142,
-            }
-        }
-        , { rule = { class = "TelegramDesktop" },
-            properties = {
-                tag = "1:spotify-telegram",
-                screen = 1,
-                floating = true,
-                width = 899,
-                height = 790,
-                x = 954,
-                y = 127,
-            }
-        }
-
-        , { rule = { class = "vesktop" },                   properties = { tag = "2:vesktop", screen = 1, floating = false } }
-        , { rule = { instance = "kanban.sagenet.info" },    properties = { tag = "3:kanban", screen = 1, floating = false } }
-        , { rule = { class = "firefox" },                   properties = { tag = "4:firefox", screen = 1, floating = false } }
-    , { rule = { class = "obsidian" },                      properties = { tag = "5:note", screen = 1, floating = false} }
-        
-        
+        { rule = { class = "TelegramDesktop" }, properties = { tag = "1:social", screen = 1, floating = false } }
+        , { rule = { class = "vesktop" },                   properties = { tag = "1:social", screen = 1, floating = false } }
     }
 end
 

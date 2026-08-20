@@ -3,7 +3,7 @@
 let
   aagl-gtk-on-nix = import (builtins.fetchTarball {
     url = "https://github.com/ezKEa/aagl-gtk-on-nix/archive/main.tar.gz";
-    sha256 = "sha256:0v4bf1vqq5sbsd4dkyds1gyignwgb5xbcbwahyw066s8g5hdfp2l"; # Временный хэш
+    sha256 = "sha256:1ii7r8shwnyzfhjj02jwgvmkwdlgdwgiwvyaxpssh8rhyajzjw55"; # Временный хэш
   });
 in
 {
@@ -61,6 +61,7 @@ in
     wine-staging
     winetricks
     protonup-qt
+    protonplus
     
     # Утилиты
     gamescope
