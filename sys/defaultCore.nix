@@ -6,7 +6,7 @@
     ./hardware/amdOptions.nix  # или ./hardware/intelOptions.nix
     
     ./modules/system.nix # services + programs
-    ./modules/desktop/awesome.nix
+    ./modules/desktop/budgie.nix
     ./modules/sound.nix
     # ./modules/automount.nix
     ./modules/account.nix

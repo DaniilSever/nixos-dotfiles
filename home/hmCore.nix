@@ -15,7 +15,7 @@
 		# ./gnome/dconfThemes.nix
     ./hyprland/shell.nix
 		# ./hyprland/wlogout.nix
-		./awesome/init.nix
+		# ./awesome/init.nix
 
 		# ----- Applications -----
 		./applications/appPackage.nix
