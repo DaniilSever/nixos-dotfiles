@@ -22,8 +22,12 @@
   nix.settings.substituters = [ "https://attic.xuyh0120.win/lantian" ];
   nix.settings.trusted-public-keys = [ "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" ];
 
-  services.xserver.videoDrivers = [ "amdgpu" ];
-
+  services.xserver = {
+    videoDrivers = [ "amdgpu" ];
+    deviceSection = ''
+      Option "TearFree" "true"
+    '';
+  };
   hardware = {
   	bluetooth.enable = true;
     enableRedistributableFirmware = true;

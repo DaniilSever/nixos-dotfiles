@@ -3,10 +3,10 @@
 {
   services.xserver = {
     enable = true;
+    desktopManager.cinnamon.enable = true;
     displayManager = {
-      gdm.enable = true;
-      budgie.enable = true;
-      defaultSession = "budgie";
+      lightdm.enable = true;
+      defaultSession = "budgie-desktop";
     };
   };
 
