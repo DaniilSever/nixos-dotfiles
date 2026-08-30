@@ -2,7 +2,7 @@
 
 {
   boot = {
-    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
+    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
       "amdgpu.ppfeaturemask=0xffffffff"

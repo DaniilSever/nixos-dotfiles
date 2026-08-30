@@ -6,7 +6,7 @@
     desktopManager.cinnamon.enable = true;
     displayManager = {
       lightdm.enable = true;
-      defaultSession = "budgie-desktop";
+      defaultSession = "cinnamon";
     };
   };
 

@@ -7,6 +7,7 @@
 		dbeaver-bin
 		obsidian
 		vscode
+		zed-editor
 		vlc
 		telegram-desktop
 		vesktop
