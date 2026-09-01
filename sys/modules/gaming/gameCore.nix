@@ -9,6 +9,8 @@ in
 {
   imports = [
     aagl-gtk-on-nix.module
+    inputs.nix-gaming.nixosModules.pipewireLowLatency
+    inputs.nix-gaming.nixosModules.platformOptimizations
   ];
 
   environment.systemPackages = with pkgs; [
@@ -49,20 +51,20 @@ in
     cabextract
     p7zip
     dxvk            # DirectX 9/10/11 на Vulkan
-    vkd3d           # DirectX 12 на Vulkan  
+    vkd3d           # DirectX 12 на Vulkan
 
     heroic
-    
+
     # Утилиты для мониторинга
     mangohud
     goverlay
-    
+
     # Для Wine/Proton
     wine-staging
     winetricks
     protonup-qt
     protonplus
-    
+
     # Утилиты
     gamescope
     gamemode
@@ -75,11 +77,11 @@ in
     # Драйвера и утилиты
     piper # Настройка мышей
     openrgb # Управление RGB
-    
+
     # Для записи геймплея в Wayland
     wf-recorder
     obs-studio
-    
+
     # PortProton зависимости
     libpng
     libjpeg
@@ -87,7 +89,7 @@ in
     fontconfig
     openssl
   ];
-  
+
   programs.gamemode.enable = true;
   programs.nix-ld = {
     enable = true;
@@ -98,18 +100,18 @@ in
       libGL
       mesa
       libwebp
-      
+
       # Lutris / Wine (32-битные тоже важны!)
       pkgsi686Linux.vulkan-loader
       pkgsi686Linux.libGL
       pkgsi686Linux.mesa
-      
+
       # Для scrcpy (зависимости ffmpeg)
       ffmpeg
-      
+
       # Аудио
       pipewire
-      
+
       # Общие системные библиотеки, которые часто просит софт
       stdenv.cc.cc
       zlib
@@ -121,7 +123,7 @@ in
       freetype
       fontconfig
       nss
-      
+
       # Для Feral GameMode (чтобы не ругался)
       gamemode
 

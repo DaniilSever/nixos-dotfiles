@@ -1,5 +1,5 @@
 {
-	description = "DS&SW system v.2";
+	description = "DS&SW system v.2.21";
 
 	inputs = {
 		nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
@@ -7,9 +7,11 @@
 		disko.url = "github:nix-community/disko";
 		disko.inputs.nixpkgs.follows = "nixpkgs";
 
+		nix-gaming.url = "github:fufexan/nix-gaming";
+
 		home-manager = {
 			url = "github:nix-community/home-manager/release-26.05";
-			inputs.nixpkgs.follows = "nixpkgs";	
+			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
 
@@ -24,18 +26,20 @@
 	{
 		nixosConfigurations.${hostName} = nixpkgs.lib.nixosSystem {
 				inherit system;
-				modules = [ 
+				modules = [
 					({pkgs, ...}: {nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];})
 					disko.nixosModules.disko
 					./disko.nix
 					./sys/defaultCore.nix
+					nix-gaming.nixosModules.pipewireLowLatency
+          nix-gaming.nixosModules.platformOptimizations
 				];
 			};
 
 		homeConfigurations.${userName} = home-manager.lib.homeManagerConfiguration {
 			pkgs = nixpkgs.legacyPackages.${system};
 
-			modules = [ ./home/hmCore.nix ];	
+			modules = [ ./home/hmCore.nix ];
 		};
 	};
 }
