@@ -11,7 +11,7 @@
 		vlc
 		telegram-desktop
 		vesktop
-		discord
+		# discord
 		spotify
 		qbittorrent
 	];

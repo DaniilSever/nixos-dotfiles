@@ -1,14 +1,14 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
-let
-  aagl-gtk-on-nix = import (builtins.fetchTarball {
-    url = "https://github.com/ezKEa/aagl-gtk-on-nix/archive/main.tar.gz";
-    sha256 = "sha256:1ii7r8shwnyzfhjj02jwgvmkwdlgdwgiwvyaxpssh8rhyajzjw55"; # Временный хэш
-  });
-in
+# let
+#   aagl-gtk-on-nix = import (builtins.fetchTarball {
+#     url = "https://github.com/ezKEa/aagl-gtk-on-nix/archive/main.tar.gz";
+#     sha256 = "sha256:1v3mba13fpwl4i6yzidg41y3pjvqxizknixkgsv1s9wbg8dpspb7"; # Временный хэш
+#   });
+# in
 {
   imports = [
-    aagl-gtk-on-nix.module
+    # aagl-gtk-on-nix.module
     inputs.nix-gaming.nixosModules.pipewireLowLatency
     inputs.nix-gaming.nixosModules.platformOptimizations
   ];
@@ -90,59 +90,72 @@ in
     openssl
   ];
 
-  programs.gamemode.enable = true;
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      # Графика и игры
-      vulkan-loader
-      vulkan-validation-layers  # на всякий случай
-      libGL
-      mesa
-      libwebp
+  programs = {
+    gamemode.enable = true;
+    gamescope = {
+      enable = true;
+      # capSysNice = true;
+    };
 
-      # Lutris / Wine (32-битные тоже важны!)
-      pkgsi686Linux.vulkan-loader
-      pkgsi686Linux.libGL
-      pkgsi686Linux.mesa
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        # Графика и игры
+        vulkan-loader
+        vulkan-validation-layers  # на всякий случай
+        libGL
+        mesa
+        libwebp
 
-      # Для scrcpy (зависимости ffmpeg)
-      ffmpeg
+        # Lutris / Wine (32-битные тоже важны!)
+        pkgsi686Linux.vulkan-loader
+        pkgsi686Linux.libGL
+        pkgsi686Linux.mesa
 
-      # Аудио
-      pipewire
+        # Для scrcpy (зависимости ffmpeg)
+        ffmpeg
 
-      # Общие системные библиотеки, которые часто просит софт
-      stdenv.cc.cc
-      zlib
-      libX11
-      libXext
-      libXrender
-      libXrandr
-      libXi
-      freetype
-      fontconfig
-      nss
+        # Аудио
+        pipewire
 
-      # Для Feral GameMode (чтобы не ругался)
-      gamemode
+        # Общие системные библиотеки, которые часто просит софт
+        stdenv.cc.cc
+        zlib
+        libX11
+        libXext
+        libXrender
+        libXrandr
+        libXi
+        freetype
+        fontconfig
+        nss
+
+        # Для Feral GameMode (чтобы не ругался)
+        gamemode
 
 
-      # hsr
-      bzip2
-      cairo
-      glib
-      gtk4
-      libadwaita
-      pango
-      wayland
-    ];
+        # hsr
+        bzip2
+        cairo
+        glib
+        gtk4
+        libadwaita
+        pango
+        wayland
+      ];
+    };
   };
 
   nix.settings = {
-    substituters = [ "https://ezkea.cachix.org" ];
-    trusted-public-keys = [ "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI=" ];
+    substituters = [
+      "https://ezkea.cachix.org"
+      "https://nix-gaming.cachix.org"
+    ];
+    trusted-public-keys = [
+      "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI="
+      "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
+    ];
   };
-  aagl.enableNixpkgsReleaseBranchCheck = false;
-  programs.honkers-railway-launcher.enable = true;
+  # aagl.enableNixpkgsReleaseBranchCheck = false;
+  # programs.honkers-railway-launcher.enable = true;
 }

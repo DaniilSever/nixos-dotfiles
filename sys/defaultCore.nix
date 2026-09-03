@@ -4,7 +4,7 @@
   imports = [
     ./hardware/lib/desktop/hardware-configuration.nix # disk default
     ./hardware/amdOptions.nix  # или ./hardware/intelOptions.nix
-    
+
     ./modules/system.nix # services + programs
     ./modules/desktop/cinnamon.nix
     ./modules/sound.nix
@@ -13,7 +13,7 @@
     ./modules/environment.nix
     ./modules/defaultApps.nix
     # ./modules/local-proxy.nix
-       
+
     ./modules/gaming/gameCore.nix
   ];
 
@@ -62,7 +62,7 @@
     permittedInsecurePackages = [ "electron-39.8.10" ];
   };
 
-  
+
   # --autoupdate--
   system.autoUpgrade = {
     enable = true;
@@ -84,7 +84,7 @@
       keep-derivations = false;
     };
   };
-  
+
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];

@@ -15,7 +15,7 @@
 		};
 	};
 
-	outputs = { nixpkgs, nix-cachyos-kernel, home-manager, disko, ... }@inputs:
+	outputs = { nixpkgs, nix-cachyos-kernel, home-manager, disko, nix-gaming, ... }@inputs:
 
 	let
 		system = "x86_64-linux";
@@ -26,13 +26,12 @@
 	{
 		nixosConfigurations.${hostName} = nixpkgs.lib.nixosSystem {
 				inherit system;
+				specialArgs = { inherit inputs; };
 				modules = [
 					({pkgs, ...}: {nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];})
 					disko.nixosModules.disko
 					./disko.nix
 					./sys/defaultCore.nix
-					nix-gaming.nixosModules.pipewireLowLatency
-          nix-gaming.nixosModules.platformOptimizations
 				];
 			};
 

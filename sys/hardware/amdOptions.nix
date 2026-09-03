@@ -11,8 +11,9 @@
       "amdgpu.dcdebugmask=0x10" # Отключает дебаг Display Core
       "iommu=soft"             # Программный IOMMU вместо аппаратного
       "amdgpu.gpu_recovery=1"  # Включает восстановление после зависаний
+      "amd_pstate=active"
     ];
-    
+
     kernel.sysctl = {
       "net.ipv4.ip_forward" = 1;
       "net.ipv6.conf.all.forwarding" = 1;

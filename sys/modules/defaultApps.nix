@@ -14,7 +14,7 @@
     "text/xml" = "app.zen_browser.zen.desktop";
     "application/rss+xml" = "app.zen_browser.zen.desktop";
     "application/atom+xml" = "app.zen_browser.zen.desktop";
-    
+
     # PDF (открывать прямо в браузере)
     "application/pdf" = "app.zen_browser.zen.desktop";
 
