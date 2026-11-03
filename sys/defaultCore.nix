@@ -12,7 +12,7 @@
     ./modules/account.nix
     ./modules/environment.nix
     ./modules/defaultApps.nix
-    # ./modules/local-proxy.nix
+    ./modules/local-proxy.nix
 
     ./modules/gaming/gameCore.nix
   ];

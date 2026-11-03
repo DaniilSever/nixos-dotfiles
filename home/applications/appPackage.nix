@@ -2,7 +2,7 @@
 
 {
 	nixpkgs.config.allowUnfree = true;
-	
+
 	home.packages = with pkgs; [
 		dbeaver-bin
 		obsidian
@@ -11,9 +11,10 @@
 		vlc
 		telegram-desktop
 		vesktop
-		# discord
+		discord
 		spotify
 		qbittorrent
+		distrobox
 	];
 
 	imports = [

@@ -36,6 +36,27 @@
       ];
     };
 
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs;  [
+        libGL
+        libxkbcommon
+        fontconfig
+        freetype
+        dbus
+        glib
+        zlib
+        xorg.libX11
+        xorg.libxcb
+        xorg.xcbutilwm
+        xorg.xcbutilimage
+        xorg.xcbutilkeysyms
+        xorg.xcbutilrenderutil
+        xorg.xcbutilcursor
+        wayland
+      ];
+    };
+
     appimage = {
       enable = true;
       binfmt = true;
@@ -68,6 +89,10 @@
       enableOnBoot = true;
       autoPrune.enable = true;
     };  # Автоматическая очистка
+
+    podman = {
+      enable = true;
+    };
   };
 
   environment.systemPackages = with pkgs; [

@@ -15,8 +15,10 @@
     "application/rss+xml" = "app.zen_browser.zen.desktop";
     "application/atom+xml" = "app.zen_browser.zen.desktop";
 
-    # PDF (открывать прямо в браузере)
-    "application/pdf" = "app.zen_browser.zen.desktop";
+    # PDF
+    "application/doc" = "ai.storyteller.wordcraft";
+    "application/docx" = "ai.storyteller.wordcraft";
+    "application/pdf" = "ai.storyteller.pdfcraft";
 
     # --- VLC (Видео) ---
     "video/mp4" = "vlc.desktop";

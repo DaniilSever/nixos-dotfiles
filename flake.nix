@@ -8,6 +8,7 @@
 		disko.inputs.nixpkgs.follows = "nixpkgs";
 
 		nix-gaming.url = "github:fufexan/nix-gaming";
+		fjordlauncher.url = "github:hero-persson/FjordLauncherUnlocked";
 
 		home-manager = {
 			url = "github:nix-community/home-manager/release-26.05";
@@ -15,7 +16,7 @@
 		};
 	};
 
-	outputs = { nixpkgs, nix-cachyos-kernel, home-manager, disko, nix-gaming, ... }@inputs:
+	outputs = { nixpkgs, nix-cachyos-kernel, home-manager, disko, nix-gaming, fjordlauncher, ... }@inputs:
 
 	let
 		system = "x86_64-linux";
@@ -28,7 +29,13 @@
 				inherit system;
 				specialArgs = { inherit inputs; };
 				modules = [
-					({pkgs, ...}: {nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];})
+  				(
+  				  { pkgs, ...}:
+  					{
+  					  nixpkgs.overlays = [ nix-cachyos-kernel.overlays.pinned ];
+  						environment.systemPackages = [ fjordlauncher.packages.${pkgs.system}.fjordlauncher ];
+  					}
+  				)
 					disko.nixosModules.disko
 					./disko.nix
 					./sys/defaultCore.nix

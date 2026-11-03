@@ -22,9 +22,11 @@
 
 			python313
 			python313Packages.pip
-			
+
 			javaPackages.compiler.temurin-bin.jre-21
 			javaPackages.compiler.temurin-bin.jre-25
+
+			android-tools
 
 
 			# ------- general_pkgs -------
