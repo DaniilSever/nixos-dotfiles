@@ -12,7 +12,8 @@
     ./modules/account.nix
     ./modules/environment.nix
     ./modules/defaultApps.nix
-    ./modules/local-proxy.nix
+    # ./modules/local-proxy.nix
+    ./modules/zapret.nix
 
     ./modules/gaming/gameCore.nix
   ];
@@ -90,5 +91,5 @@
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

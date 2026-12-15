@@ -7,7 +7,7 @@
 			home-manager
 			fastfetch
 			direnv
-			libsForQt5.qt5.qtgraphicaleffects
+			qt5.qtgraphicaleffects
 			qt6.qtwayland
 			nix-ld
 			picom

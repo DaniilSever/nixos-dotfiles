@@ -2,21 +2,26 @@
 	description = "DS&SW system v.2.21";
 
 	inputs = {
-		nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+		nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 		nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 		disko.url = "github:nix-community/disko";
 		disko.inputs.nixpkgs.follows = "nixpkgs";
+
+		zapret= {
+		  url = "github:kartavkun/zapret-discord-youtube";
+			inputs.nixpkgs.follows = "nixpkgs";
+		}
 
 		nix-gaming.url = "github:fufexan/nix-gaming";
 		fjordlauncher.url = "github:hero-persson/FjordLauncherUnlocked";
 
 		home-manager = {
-			url = "github:nix-community/home-manager/release-26.05";
+			url = "github:nix-community/home-manager/release-26.11";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
 
-	outputs = { nixpkgs, nix-cachyos-kernel, home-manager, disko, nix-gaming, fjordlauncher, ... }@inputs:
+	outputs = { nixpkgs, nix-cachyos-kernel, home-manager, disko, nix-gaming, fjordlauncher, zapret, ... }@inputs:
 
 	let
 		system = "x86_64-linux";
@@ -39,6 +44,7 @@
 					disko.nixosModules.disko
 					./disko.nix
 					./sys/defaultCore.nix
+					zapret-discord-youtube.nixosModules.withTestTools
 				];
 			};
 
