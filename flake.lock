@@ -309,7 +309,45 @@
         "home-manager": "home-manager",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-gaming": "nix-gaming",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_4",
+        "zapret": "zapret"
+      }
+    },
+    "zapret": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "zapret-flowseal": "zapret-flowseal"
+      },
+      "locked": {
+        "lastModified": 1797332546,
+        "narHash": "sha256-o6Oqd0dGz45sHf39H18fZTApLGh6VUiEYME3/9zBnzw=",
+        "owner": "kartavkun",
+        "repo": "zapret-discord-youtube",
+        "rev": "f7a7ad243a97aa74c5525e9841722dc370b59d6f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kartavkun",
+        "repo": "zapret-discord-youtube",
+        "type": "github"
+      }
+    },
+    "zapret-flowseal": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795846956,
+        "narHash": "sha256-sTBg7Z8T/byECStN6/ig5dmdG3Ou5AJ9eQwNsU4tnag=",
+        "owner": "Flowseal",
+        "repo": "zapret-discord-youtube",
+        "rev": "d65f224cba6017aac321737dfc7d9e5b77663890",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Flowseal",
+        "repo": "zapret-discord-youtube",
+        "type": "github"
       }
     }
   },

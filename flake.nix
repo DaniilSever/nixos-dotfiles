@@ -4,13 +4,14 @@
 	inputs = {
 		nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 		nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
 		disko.url = "github:nix-community/disko";
 		disko.inputs.nixpkgs.follows = "nixpkgs";
 
 		zapret= {
 		  url = "github:kartavkun/zapret-discord-youtube";
 			inputs.nixpkgs.follows = "nixpkgs";
-		}
+		};
 
 		nix-gaming.url = "github:fufexan/nix-gaming";
 		fjordlauncher.url = "github:hero-persson/FjordLauncherUnlocked";
@@ -41,10 +42,12 @@
   						environment.systemPackages = [ fjordlauncher.packages.${pkgs.system}.fjordlauncher ];
   					}
   				)
+          nix-cachyos-kernel.nixosModules.cachyos-eac
+          nix-cachyos-kernel.nixosModules.epic-eac
 					disko.nixosModules.disko
 					./disko.nix
 					./sys/defaultCore.nix
-					zapret-discord-youtube.nixosModules.withTestTools
+					zapret.nixosModules.withTestTools
 				];
 			};
 
