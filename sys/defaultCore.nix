@@ -5,7 +5,7 @@
     ./hardware/lib/desktop/hardware-configuration.nix # disk default
     ./hardware/amdOptions.nix  # или ./hardware/intelOptions.nix
 
-    ./modules/systemd-boot.nix
+    ./modules/grub.nix
 
     ./modules/system.nix # services + programs
     ./modules/desktop/cinnamon.nix
@@ -24,12 +24,21 @@
     supportedFilesystems = [ "ntfs" "exfat" "vfat" "ext4" ];
 
     loader = {
-      efi.canTouchEfiVariables = true;
-
-      systemd-boot = {
-        enable = true;
-        configurationLimit = 5;  # count in system-boot
+      efi = {
+        canTouchEfiVariables = true;
+        efiSysMountPoint = "/boot";
       };
+
+      grub = {
+        enable = true;
+        efiSupport = true;
+        device = "nodev";
+        configurationLimit = 5;
+        copyKernels = true;
+        useOSProber = false;
+      };
+
+      timeout = 5;
     };
   };
 
