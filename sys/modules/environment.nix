@@ -38,8 +38,9 @@
 			micro
 			wget
 			wezterm
-			appimage-run
+			# appimage-run
 			bcompare
+			ventoy
 			scrcpy
 			flameshot
 

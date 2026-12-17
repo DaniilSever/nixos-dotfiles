@@ -62,10 +62,20 @@
       binfmt = true;
       package = pkgs.appimage-run.override {
         extraPkgs = pkgs: with pkgs; [
-          libepoxy  # Явно добавляем недостающую библиотеку
+          # Старые библиотеки
+          libepoxy
           zstd
           libGL
           xorg.libX11
+
+          # TLS и сертификаты
+          gnutls
+          p11-kit
+          openssl
+          cacert
+
+          # Мониторинг FPS
+          mangohud
         ];
       };
     };

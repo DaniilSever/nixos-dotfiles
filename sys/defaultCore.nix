@@ -5,6 +5,8 @@
     ./hardware/lib/desktop/hardware-configuration.nix # disk default
     ./hardware/amdOptions.nix  # или ./hardware/intelOptions.nix
 
+    ./modules/grub.nix
+
     ./modules/system.nix # services + programs
     ./modules/desktop/cinnamon.nix
     ./modules/sound.nix

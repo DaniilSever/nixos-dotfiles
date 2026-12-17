@@ -1,15 +1,14 @@
-{ pkgs, nix-cachyos-kernel, ...}:
+{ pkgs, lib, nix-cachyos-kernel, ...}:
 
 {
   boot = {
-    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+    kernelPackages = lib.mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-latest;
     kernelModules = [ "kvm-amd" ];
     kernelParams = [
       "amdgpu.ppfeaturemask=0xffffffff"
       "amdgpu.tmz=0"           # Trusted Memory Zone — бажит на RDNA3
       "amdgpu.sg_display=0"    # Отключает scatter-gather для дисплея
       "amdgpu.dcdebugmask=0x10" # Отключает дебаг Display Core
-      "iommu=soft"             # Программный IOMMU вместо аппаратного
       "amdgpu.gpu_recovery=1"  # Включает восстановление после зависаний
       "amd_pstate=active"
     ];
