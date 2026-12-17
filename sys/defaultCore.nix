@@ -5,7 +5,7 @@
     ./hardware/lib/desktop/hardware-configuration.nix # disk default
     ./hardware/amdOptions.nix  # или ./hardware/intelOptions.nix
 
-    ./modules/grub.nix
+    ./modules/systemd-boot.nix
 
     ./modules/system.nix # services + programs
     ./modules/desktop/cinnamon.nix

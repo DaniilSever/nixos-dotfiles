@@ -40,7 +40,6 @@
 			wezterm
 			# appimage-run
 			bcompare
-			ventoy
 			scrcpy
 			flameshot
 
