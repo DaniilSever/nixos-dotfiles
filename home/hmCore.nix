@@ -14,6 +14,7 @@
 		# ./gnome/dconf.nix
 		# ./gnome/dconfThemes.nix
     ./hyprland/shell.nix
+    ./shell/wezterm.nix
 		# ./hyprland/wlogout.nix
 		# ./awesome/init.nix
 

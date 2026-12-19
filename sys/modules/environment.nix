@@ -50,6 +50,8 @@
 			qview
 			onlyoffice-desktopeditors
 			bitwarden-desktop
+			llmfit
+			lmstudio
 
 			(writeShellScriptBin "honkers" ''
 				export NIX_LD_LIBRARY_PATH=/run/current-system/sw/share/nix-ld/lib
