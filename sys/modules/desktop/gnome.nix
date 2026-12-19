@@ -7,7 +7,6 @@
       enable = true;
       gdm = {
         enable = true;
-        wayland = true;
       };
 
       defaultSession = "gnome";

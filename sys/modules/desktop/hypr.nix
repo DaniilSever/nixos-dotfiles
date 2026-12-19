@@ -1,27 +1,19 @@
 { config, pkgs, ... }:
 
 {
-  services = {
-    desktopManager.gnome.enable = true;
-    displayManager = {
-      enable = true;
-      gdm = {
-        enable = true;
-        wayland = true;
-      };
-
-      defaultSession = "gnome";
-    };
-
-    gnome = {
-      core-apps.enable = false;
-      core-developer-tools.enable = false;
-      games.enable = false;
-    };
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
   };
 
+  services.xserver.displayManager.lightdm.enable = true;
+
   environment.systemPackages = with pkgs; [
-    gnome-tweaks
-    nautilus
+    hyprpaper
+    hyprlock
+    waybar
+    kitty
+    dunst
+    libnotify
   ];
 }

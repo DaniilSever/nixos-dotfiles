@@ -4,15 +4,19 @@
   imports = [
     ./hardware/lib/desktop/hardware-configuration.nix # disk default
     ./hardware/amdOptions.nix  # или ./hardware/intelOptions.nix
-    
+
+    ./modules/systemd-boot.nix
+
     ./modules/system.nix # services + programs
-    ./modules/desktop/gnome.nix
+    ./modules/desktop/cinnamon.nix
     ./modules/sound.nix
     # ./modules/automount.nix
     ./modules/account.nix
     ./modules/environment.nix
+    ./modules/defaultApps.nix
     # ./modules/local-proxy.nix
-       
+    ./modules/zapret.nix
+
     ./modules/gaming/gameCore.nix
   ];
 
@@ -55,17 +59,13 @@
     };
   };
 
-  xdg.portal = {
-		enable = true;
-		extraPortals = with pkgs; [ xdg-desktop-portal-hyprland ];	
-	};
-
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config = {
     allowUnfree = true;
-    permittedInsecurePackages = [ "electron-36.9.5" ];
+    permittedInsecurePackages = [ "electron-39.8.10" ];
   };
-  
+
+
   # --autoupdate--
   system.autoUpgrade = {
     enable = true;
@@ -88,5 +88,10 @@
     };
   };
 
-  system.stateVersion = "26.05";
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+
+  system.stateVersion = "26.11";
 }

@@ -7,7 +7,8 @@
 
     xserver = {
       enable = true;
-      xkb.layout = "us";
+      xkb.layout = "us,ru";
+      xkbOptions = "grp:win_space_toggle";
     };
 
     displayManager = {
@@ -27,10 +28,32 @@
       enable = true;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
-      
+      platformOptimizations.enable = true;
+
       # Для Proton
       extraCompatPackages = [
         pkgs.proton-ge-bin
+      ];
+    };
+
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs;  [
+        libGL
+        libxkbcommon
+        fontconfig
+        freetype
+        dbus
+        glib
+        zlib
+        xorg.libX11
+        xorg.libxcb
+        xorg.xcbutilwm
+        xorg.xcbutilimage
+        xorg.xcbutilkeysyms
+        xorg.xcbutilrenderutil
+        xorg.xcbutilcursor
+        wayland
       ];
     };
 
@@ -39,10 +62,20 @@
       binfmt = true;
       package = pkgs.appimage-run.override {
         extraPkgs = pkgs: with pkgs; [
-          libepoxy  # Явно добавляем недостающую библиотеку
+          # Старые библиотеки
+          libepoxy
           zstd
           libGL
           xorg.libX11
+
+          # TLS и сертификаты
+          gnutls
+          p11-kit
+          openssl
+          cacert
+
+          # Мониторинг FPS
+          mangohud
         ];
       };
     };
@@ -66,6 +99,10 @@
       enableOnBoot = true;
       autoPrune.enable = true;
     };  # Автоматическая очистка
+
+    podman = {
+      enable = true;
+    };
   };
 
   environment.systemPackages = with pkgs; [
