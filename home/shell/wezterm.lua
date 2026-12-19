@@ -6,7 +6,7 @@ config.color_scheme = 'Catppuccin Mocha'
 
 -- Font
 config.font = wezterm.font('JetBrainsMono Nerd Font')
-config.font_size = 13.0
+config.font_size = 10.0
 config.line_height = 1.1
 
 -- Rendering

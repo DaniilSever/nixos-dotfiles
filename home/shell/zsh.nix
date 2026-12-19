@@ -6,13 +6,13 @@
 
 		oh-my-zsh = {
 			enable = true;
-			theme = "fino";
+			theme = "frisk";
 
 			plugins = [
-				"git"	
+				"git"
 			];
 		};
-		
+
 		shellAliases = {
 			update = "sudo nixos-rebuild switch --flake";
 			hm-update = "home-manager switch --flake";
