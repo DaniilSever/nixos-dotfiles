@@ -1,6 +1,0 @@
-{
-    "nixEnvSelector.suggestion": false,
-    "Lua.diagnostics.globals": [
-        "awesome"
-    ]
-}
